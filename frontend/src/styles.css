@@ -1,0 +1,55 @@
+/* TicketRush Lab: white and purple */
+:root {
+  --bg: #f7f5ff; --panel: #ffffff; --inset: #f3effe; --line: #e4dcfb;
+  --text: #1e1535; --muted: #6b6385;
+  --accent: #7c3aed; --ink: #ffffff;
+  --good: #16a34a; --goodt: #15803d;
+  --warn: #d97706; --warnt: #b45309;
+  --bad: #dc2626; --badt: #b91c1c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+.mono { font-family: 'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace; font-weight: 600; }
+.page { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+header h1 { margin: 0; font-size: 26px; color: var(--accent); }
+header p { margin: 6px 0 0; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(60, 20, 120, 0.05); }
+.lab { font: 600 12px 'JetBrains Mono', Consolas, monospace; letter-spacing: .1em; color: var(--muted); }
+
+.controls { display: flex; flex-direction: column; gap: 16px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { background: var(--inset); color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font: 600 14px inherit; cursor: pointer; }
+.chip:hover:not(:disabled) { border-color: var(--accent); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field input { height: 48px; border-radius: 10px; background: var(--inset); border: 1px solid var(--line); color: var(--text); padding: 0 14px; font: 600 22px 'JetBrains Mono', Consolas, monospace; width: 100%; }
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { font-size: 13px; color: var(--muted); }
+.go { height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: var(--ink); font: 700 17px inherit; cursor: pointer; }
+.go:hover:not(:disabled) { background: #6d28d9; }
+.go:disabled, .chip:disabled { opacity: .6; cursor: not-allowed; }
+.err { color: var(--badt); margin: 0; }
+
+.story { background: var(--inset); border: 1px solid var(--line); border-left: 5px solid var(--accent); color: var(--text); border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+
+.sides { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) { .sides { grid-template-columns: 1fr 1fr; } }
+.side.isdown { border-color: #f5b5b5; }
+.side.isgood { border-color: #a7e3bd; }
+.phead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.phead h2 { margin: 0; font-size: 20px; }
+.badge { border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.badge.green { background: #e8f8ee; border-color: #a7e3bd; color: var(--goodt); }
+.badge.amber { background: #fdf3e0; border-color: #f2cf8f; color: var(--warnt); }
+.badge.red { background: #fdeaea; border-color: #f5b5b5; color: var(--badt); }
+
+.bar { position: relative; height: 26px; border-radius: 999px; background: var(--line); margin: 10px 0 8px; overflow: visible; }
+.barfill { height: 100%; border-radius: 999px; transition: width .15s linear; min-width: 6px; }
+.barfill.green { background: var(--good); } .barfill.amber { background: var(--warn); } .barfill.red { background: var(--bad); }
+.limitline { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); }
+.barnote { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.barnote .mono { color: var(--text); }
+
+.rows { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 16px; color: var(--text); }
+.row b.green { color: var(--goodt); } .row b.red { color: var(--badt); }
