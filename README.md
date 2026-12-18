@@ -7,7 +7,7 @@ You choose how many tickets exist and how many people rush to buy them. The page
 - **Without backpressure:** everyone hits the server at once. It gets overloaded and crashes.
 - **With backpressure:** a waiting room lets people in at a steady speed. The server stays healthy and the tickets sell.
 
-**Live demo:** _add your link here_
+**Live demo:** :- https://ticketrush-lab.onrender.com
 
 ## The problem
 
